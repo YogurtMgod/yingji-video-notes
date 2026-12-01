@@ -1,0 +1,114 @@
+[
+  {
+    "name": "双段 SRT",
+    "format": "srt",
+    "input": "1\n00:00:01,000 --> 00:00:02,500\n先看均值。\n\n2\n00:00:03,000 --> 00:00:04,000\n再看离散程度。",
+    "expected": [
+      [
+        1,
+        2.5,
+        "先看均值。"
+      ],
+      [
+        3,
+        4,
+        "再看离散程度。"
+      ]
+    ]
+  },
+  {
+    "name": "VTT 注释与定位",
+    "format": "vtt",
+    "input": "WEBVTT\n\nNOTE 演示注释\n这一行并非旁白\n\ncue-a\n00:01.000 --> 00:03.000 align:start\n样本均值",
+    "expected": [
+      [
+        1,
+        3,
+        "样本均值"
+      ]
+    ]
+  },
+  {
+    "name": "无时间码逐字稿",
+    "format": "txt",
+    "input": "第一行\n第二行",
+    "expected": [
+      [
+        null,
+        null,
+        "第一行"
+      ],
+      [
+        null,
+        null,
+        "第二行"
+      ]
+    ]
+  },
+  {
+    "name": "相邻重叠字幕",
+    "format": "json",
+    "input": "{\"segments\":[{\"start\":0,\"end\":2,\"text\":\"重复\"},{\"start\":1,\"end\":3,\"text\":\"重复\"}]}",
+    "expected": [
+      [
+        0,
+        3,
+        "重复"
+      ]
+    ]
+  },
+  {
+    "name": "平台字幕",
+    "format": "json",
+    "input": "{\"events\":[{\"tStartMs\":500,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"原文\"}]}]}",
+    "expected": [
+      [
+        0.5,
+        1.5,
+        "原文"
+      ]
+    ]
+  },
+  {
+    "name": "损坏的时间行",
+    "format": "srt",
+    "input": "1\n00:xx --> 00:04\n不能作为正文",
+    "expected": null
+  },
+  {
+    "name": "后半段时间行损坏",
+    "format": "vtt",
+    "input": "WEBVTT\n\n00:01.000 --> 00:02.000\n有效第一段\n\n00:03.000 --> 错误\n这一段不能漏掉",
+    "expected": null
+  },
+  {
+    "name": "JSON 缺少结束时间",
+    "format": "json",
+    "input": "{\"segments\":[{\"start\":1,\"text\":\"不完整\"}]}",
+    "expected": null
+  },
+  {
+    "name": "非有限时间",
+    "format": "json",
+    "input": "{\"segments\":[{\"start\":\"NaN\",\"end\":2,\"text\":\"非法时间\"}]}",
+    "expected": null
+  },
+  {
+    "name": "倒置时间",
+    "format": "srt",
+    "input": "1\n00:00:02,000 --> 00:00:01,000\n时间倒置",
+    "expected": null
+  },
+  {
+    "name": "只有文件头",
+    "format": "vtt",
+    "input": "WEBVTT\n",
+    "expected": null
+  },
+  {
+    "name": "JSON 错误文本类型",
+    "format": "json",
+    "input": "{\"body\":[{\"from\":0,\"to\":2,\"content\":42}]}",
+    "expected": null
+  }
+]
