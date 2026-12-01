@@ -1,6 +1,6 @@
 # 映记 · 视频学习笔记
 
-把视频链接、音视频文件、SRT/VTT/JSON 字幕或纯文字稿整理成可回看、可追问的中文笔记。适合复习有讲解的课程和访谈。时间范围来自字幕或转写，画面里的板书、无旁白操作需要观看原视频核对。
+把视频链接、音视频文件、SRT/VTT/JSON 字幕或纯文字稿整理成可回看、可追问的中文笔记。适合复习有讲解的课程和访谈。时间范围来自字幕或转写，画面里的板书、无旁白操作需要观看原视频核对。目前支持的主流平台有bilibili、抖音以及小红书。
 
 [看一份实际导出的笔记](examples/demo-note.md) · [查看输入字幕](examples/mean.srt) · [试听原创测试音频](public/asr-test.wav)
 
@@ -34,9 +34,5 @@ python -B examples/reproduce_note.py --work-dir "F:\Codex working places\yingji-
 $testDir = Join-Path "F:\Codex working places" ([guid]::NewGuid().ToString())
 python -B -m pytest tests -q --basetemp $testDir -p no:cacheprovider
 ```
-
-演示经应用上传接口提交损坏字幕和正常字幕，检查错误提示、配置缺失后的重试、分段和导出的 Markdown。模型适配层回放两条固定 JSON，示例展示任务交付流程。真实模型效果另有一项独立验证：本机 Whisper small 对原创中文录音输出两段，内容为“今天學習平均數”和“二和四的平均數等於三”，时间范围分别为 0.00–2.04 秒和 2.56–5.12 秒。只测了一段清晰合成语音。
-
-本轮修复了显式字幕文件发生时间码损坏时混入正文、部分字幕静默遗漏，以及 JSON 字段缺失或非有限时间值的报错。12 个预先固定的样例使用同一套判据，修改前通过 6 个，修改后通过 12 个。完整 Python 回归通过 164 项，有两条测试依赖弃用提示。另补充了可显式指定的数据目录，并修正前端锁定安装时的 esbuild 配置。在线平台下载、平台登录和商业模型的总结质量未纳入本轮评测。[12 个样例及预期结果](tests/transcript_cases.json)
 
 实现入口为 [字幕解析](backend/transcript.py)、[任务处理与重试](backend/pipeline.py) 和 [本地转写](backend/local_asr.py)。链接提取与离线识别分别使用 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 和 [faster-whisper](https://github.com/SYSTRAN/faster-whisper)。
