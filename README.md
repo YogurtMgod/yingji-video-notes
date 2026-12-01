@@ -13,7 +13,7 @@
 
 ## Windows 运行
 
-在仓库根目录操作。需要 Python 3.12、Node.js 和 pnpm。演示使用 Node 24、pnpm 11。以下命令把环境和数据放在指定 F 盘目录。已有 Conda 环境可从安装 Python 包开始。
+部署需要 Python 3.12、Node.js 和 pnpm。演示使用 Node 24、pnpm 11。以下是我把环境和数据放在指定目录的代码，真实使用替换成自己的目录即可。该启动程序在 Conda 虚拟环境中运行。
 
 ```powershell
 conda create -p "F:\Codex working places\envs\yingji" python=3.12
